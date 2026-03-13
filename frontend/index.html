@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OvaPredict | Ovarian Cancer Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob shape-1"></div>
+        <div class="blob shape-2"></div>
+        <div class="blob shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-notes-medical"></i>
+                <h1>Ova<span class="gradient-text">Predict</span></h1>
+            </div>
+            <p class="subtitle">Advanced Machine Learning Risk Assessment Tool</p>
+        </header>
+
+        <section class="glass-panel main-content">
+            <div class="form-container">
+                <form id="prediction-form">
+                    <div class="form-grid">
+
+                        <!-- Age Input -->
+                        <div class="input-group">
+                            <label for="age">Patient Age</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="number" id="age" name="age" required min="18" max="120"
+                                    placeholder="e.g. 45">
+                            </div>
+                        </div>
+
+                        <!-- BMI Input -->
+                        <div class="input-group">
+                            <label for="bmi">Body Mass Index (BMI)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <input type="number" id="bmi" name="bmi" step="0.1" required min="10" max="80"
+                                    placeholder="e.g. 24.5">
+                            </div>
+                        </div>
+
+                        <!-- Menopause Status -->
+                        <div class="input-group">
+                            <label for="menopause">Post-Menopausal</label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fa-solid fa-venus"></i>
+                                <select id="menopause" name="menopause" required>
+                                    <option value="" disabled selected>Select status</option>
+                                    <option value="1">Yes (Post-Menopausal)</option>
+                                    <option value="0">No (Pre-Menopausal)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Family History -->
+                        <div class="input-group">
+                            <label for="family_history">Family History of Ovarian/Breast Cancer</label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fa-solid fa-people-arrows"></i>
+                                <select id="family_history" name="family_history" required>
+                                    <option value="" disabled selected>Select status</option>
+                                    <option value="1">Positive (Yes)</option>
+                                    <option value="0">Negative (No)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- CA-125 Level -->
+                        <div class="input-group">
+                            <label for="ca125">CA-125 Level (U/mL)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-vial"></i>
+                                <input type="number" id="ca125" name="ca125" step="0.1" required min="0"
+                                    placeholder="e.g. 30.5">
+                            </div>
+                        </div>
+
+                        <!-- HE4 Level -->
+                        <div class="input-group">
+                            <label for="he4">HE4 Level (pmol/L)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-flask"></i>
+                                <input type="number" id="he4" name="he4" step="0.1" required min="0"
+                                    placeholder="e.g. 40.2">
+                            </div>
+                        </div>
+
+                        <!-- Endometriosis Status -->
+                        <div class="input-group">
+                            <label for="endometriosis">History of Endometriosis</label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fa-solid fa-notes-medical"></i>
+                                <select id="endometriosis" name="endometriosis" required>
+                                    <option value="" disabled selected>Select status</option>
+                                    <option value="1">Positive (Yes)</option>
+                                    <option value="0">Negative (No)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Oral Contraceptive Use -->
+                        <div class="input-group">
+                            <label for="oc_years">Oral Contraceptive Use (Years)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-pills"></i>
+                                <input type="number" id="oc_years" name="oc_years" step="1" required min="0" max="40"
+                                    placeholder="e.g. 5">
+                            </div>
+                        </div>
+
+                        <!-- Age of Menarche -->
+                        <div class="input-group">
+                            <label for="age_menarche">Age of Menarche</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-child-dress"></i>
+                                <input type="number" id="age_menarche" name="age_menarche" step="1" required min="8"
+                                    max="25" placeholder="e.g. 12">
+                            </div>
+                        </div>
+
+                        <!-- Number of Pregnancies -->
+                        <div class="input-group">
+                            <label for="pregnancies">Number of Pregnancies/Births</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-baby-carriage"></i>
+                                <input type="number" id="pregnancies" name="pregnancies" step="1" required min="0"
+                                    max="20" placeholder="e.g. 2">
+                            </div>
+                        </div>
+
+                        <!-- Toxic Exposure -->
+                        <div class="input-group">
+                            <label for="toxic_exposure">Endocrine Disruptor Exposure</label>
+                            <div class="input-wrapper select-wrapper">
+                                <i class="fa-solid fa-biohazard"></i>
+                                <select id="toxic_exposure" name="toxic_exposure" required>
+                                    <option value="" disabled selected>Select status</option>
+                                    <option value="1">High Exposure (Occupational/Frequent)</option>
+                                    <option value="0">Normal/Low Exposure</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="button-container">
+                        <button type="submit" id="submit-btn" class="glow-on-hover">
+                            <span>Analyze Patient Data</span>
+                            <i class="fa-solid fa-microscope"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Processing ML Model...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="result-section" class="result-container hidden">
+                <h2>Assessment Results</h2>
+
+                <div class="score-card">
+                    <div class="circular-progress">
+                        <span class="progress-value" id="risk-percentage">0%</span>
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="meter" id="progress-meter" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                    </div>
+
+                    <div class="score-details">
+                        <div class="risk-badge" id="risk-badge">Low Risk</div>
+                        <p class="disclaimer">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            This is a predictive tool for educational purposes only. It does not replace professional
+                            medical diagnosis. Consult a healthcare provider.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="edit-btn" class="secondary-btn"><i class="fa-solid fa-pen-to-square"></i> Edit
+                        Inputs</button>
+                    <button id="reset-btn" class="secondary-btn"><i class="fa-solid fa-arrow-rotate-left"></i> New
+                        Assessment</button>
+                    <button id="preview-btn" class="secondary-btn download-btn"><i class="fa-solid fa-file-lines"></i>
+                        Preview Report</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 OvaPredict Labs. All Rights Reserved.</p>
+            <p class="creator-credit">Created by <span class="creator-name">Raj Ghorui</span></p>
+        </footer>
+    </main>
+
+    <!-- Report Preview Modal -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Report Preview</h3>
+                <button id="close-modal-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- This area will be printed to PDF -->
+            <div id="report-print-area" class="report-document">
+                <div class="report-header">
+                    <h2>OvaPredict Analysis Report</h2>
+                    <p>Date: <span id="report-date"></span></p>
+                </div>
+
+                <div class="report-section">
+                    <h3>Patient Provided Data</h3>
+                    <table class="report-table">
+                        <tr>
+                            <td>Patient Age</td>
+                            <td id="td-age"></td>
+                        </tr>
+                        <tr>
+                            <td>Body Mass Index (BMI)</td>
+                            <td id="td-bmi"></td>
+                        </tr>
+                        <tr>
+                            <td>Post-Menopausal</td>
+                            <td id="td-menopause"></td>
+                        </tr>
+                        <tr>
+                            <td>Family History of Cancer</td>
+                            <td id="td-family"></td>
+                        </tr>
+                        <tr>
+                            <td>History of Endometriosis</td>
+                            <td id="td-endometriosis"></td>
+                        </tr>
+                        <tr>
+                            <td>Oral Contraceptive Use (Years)</td>
+                            <td id="td-oc"></td>
+                        </tr>
+                        <tr>
+                            <td>Age of Menarche</td>
+                            <td id="td-menarche"></td>
+                        </tr>
+                        <tr>
+                            <td>Number of Pregnancies/Births</td>
+                            <td id="td-pregnancies"></td>
+                        </tr>
+                        <tr>
+                            <td>Endocrine Disruptor Exposure</td>
+                            <td id="td-toxic"></td>
+                        </tr>
+                        <tr>
+                            <td>CA-125 Level (U/mL)</td>
+                            <td id="td-ca125"></td>
+                        </tr>
+                        <tr>
+                            <td>HE4 Level (pmol/L)</td>
+                            <td id="td-he4"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="report-section">
+                    <h3>Assessment Result</h3>
+                    <div class="report-result-box">
+                        <p class="res-row"><span>Risk Probability:</span> <strong id="report-risk-prob"></strong></p>
+                        <p class="res-row"><span>Risk Diagnosis:</span> <strong id="report-risk-level"></strong></p>
+                    </div>
+                </div>
+
+                <div class="report-footer-note">
+                    <p><em>Medical Disclaimer: This is a predictive tool for educational purposes only. It does not
+                            replace professional medical diagnosis. Consult a healthcare provider.</em></p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="modal-download-btn" class="glow-on-hover" style="width: 100%; justify-content: center;">
+                    <i class="fa-solid fa-file-pdf"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
